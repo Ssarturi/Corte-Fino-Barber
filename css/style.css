@@ -1,0 +1,643 @@
+/* =============================================================
+   ESTILO DA LANDING PAGE · CORTE FINO
+   Ordem do arquivo:
+   1. Variáveis   2. Base   3. Botões   4. Navbar   5. Hero
+   6. Seções      7. Animações   8. Responsivo (tablet e celular)
+   ============================================================= */
+
+/* ---------- 1. VARIÁVEIS ----------
+   Cores e medidas num lugar só. Mudou aqui, muda no site inteiro. */
+:root {
+  /* Paleta "Home blue" (escolhida pela Luiza) */
+  --fundo: #0c1726;           /* um tom mais escuro do #14243A, para o fundo geral */
+  --azul-noite: #14243A;      /* seções alternadas */
+  --azul-cartao: #1b3150;     /* cartões, um pouco mais claro que a seção */
+  --azul-royal: #003E8F;      /* brilho do topo e faixa com paralaxe */
+  --azul-claro: #ADD0FF;      /* textos secundários */
+  --texto: #F4F8FF;           /* texto principal, quase branco */
+  --dourado: #FFD482;         /* destaque: botões, títulos em itálico, preços */
+  --dourado-claro: #FFE3A8;   /* dourado do hover (mouse em cima) */
+  --bronze: #8F5E01;          /* detalhes: avatares, bordas fortes */
+  --marrom: #4F3B15;          /* fundo do cartão em destaque */
+  --cobre: #D9823B;           /* cor extra: laranja-cobre, contrasta com os azuis (fundo dos serviços) */
+
+  /* Fontes principais (opção 3 escolhida pela Luiza) */
+  --fonte-titulo: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --fonte-texto: "Figtree", system-ui, sans-serif;
+  /* Fonte antiga, mantida só na faixa azul, no "BARBER" do topo e nos comentários dos clientes */
+  --fonte-classica: "Playfair Display", Georgia, serif;
+
+  /* clamp(mínimo, ideal, máximo): o valor cresce com a tela, mas com limites */
+  --espaco-secao: clamp(4.5rem, 10vw, 8rem);
+  --borda: 1px solid rgba(255, 212, 130, 0.22);
+  --altura-header: 118px;
+}
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;                    /* clicar no menu "desliza" até a seção */
+  scroll-padding-top: var(--altura-header);   /* a seção não fica escondida atrás da navbar fixa */
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img, iframe { display: block; max-width: 100%; }
+
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.1; font-weight: 800; }
+h2 { font-size: clamp(2.3rem, 5.5vw, 3.9rem); margin-bottom: 1.2rem; }
+h3 { font-size: 1.4rem; font-weight: 600; }
+em { font-style: italic; color: var(--dourado); }
+h1 em, h2 em, h3 em, .logo em { font-style: normal; }   /* a fonte dos títulos não tem itálico */
+
+.container { width: min(1150px, 90%); margin-inline: auto; }
+
+.sobretitulo {
+  color: var(--dourado);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+/* Contorno visível quando se navega pelo teclado (acessibilidade) */
+:focus-visible { outline: 2px solid var(--dourado-claro); outline-offset: 4px; }
+
+/* ---------- 3. BOTÕES ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.95rem 1.9rem;
+  background: var(--dourado);
+  color: var(--fundo);
+  border: 1px solid var(--dourado);
+  border-radius: 999px;
+  font: 600 0.9rem var(--fonte-texto);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.25s, background 0.25s, color 0.25s;
+}
+.btn:hover { background: var(--dourado-claro); transform: translateY(-3px); }
+.btn--vazado { background: transparent; color: var(--texto); border-color: rgba(173, 208, 255, 0.45); }
+.btn--vazado:hover { background: var(--texto); color: var(--fundo); }
+
+/* ---------- 4. NAVBAR CENTRALIZADA ----------
+   flex-direction: column empilha logo e menu, align-items: center centraliza os dois. */
+.header {
+  position: fixed;            /* fica presa no topo enquanto a página rola */
+  inset: 0 0 auto 0;          /* top 0, left 0, right 0 */
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.4rem 5%;
+  transition: background 0.35s, padding 0.35s, box-shadow 0.35s;
+}
+
+/* Classe colocada pelo JS quando a pessoa rola a página: a barra fica com fundo e mais fina */
+.header.rolou {
+  background: rgba(12, 23, 38, 0.88);
+  backdrop-filter: blur(10px);       /* desfoca o que está atrás (efeito vidro) */
+  padding-block: 0.7rem;
+  box-shadow: 0 1px 0 rgba(255, 212, 130, 0.2);
+}
+
+.logo { font-family: var(--fonte-titulo); font-size: 1.7rem; font-weight: 800; letter-spacing: 0.02em; }
+
+.nav__lista { display: flex; justify-content: center; gap: clamp(1.2rem, 3vw, 2.6rem); }
+
+.nav__lista a {
+  position: relative;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  padding-block: 0.3rem;
+  color: var(--azul-claro);
+  transition: color 0.25s;
+}
+
+/* Linha dourada que "cresce" embaixo do link no hover e na aba ativa */
+.nav__lista a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: var(--dourado);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s;
+}
+.nav__lista a:hover,
+.nav__lista a.ativo { color: var(--texto); }
+.nav__lista a:hover::after,
+.nav__lista a.ativo::after { transform: scaleX(1); }
+
+/* Botão hambúrguer: escondido no PC, aparece no celular (ver parte 8) */
+.menu-btn { display: none; }
+
+/* ---------- 5. HERO + PARALAXE ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;          /* svh = altura real da tela do celular, sem a barra do navegador */
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding: calc(var(--altura-header) + 2rem) 5% 5rem;
+}
+
+.hero__camada { position: absolute; will-change: transform; pointer-events: none; }
+
+/* Fundo: listras de poste de barbeiro + brilho dourado, tudo em CSS */
+.hero__fundo {
+  inset: -20% 0;              /* maior que a tela, para sobrar espaço quando se mover */
+  background:
+    radial-gradient(circle at 50% 40%, rgba(0, 62, 143, 0.55), transparent 60%),
+    radial-gradient(circle at 80% 90%, rgba(143, 94, 1, 0.25), transparent 45%),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.025) 0 22px, transparent 22px 44px),
+    linear-gradient(var(--azul-noite), var(--fundo));
+}
+
+.hero__letreiro {
+  top: 50%; left: 50%;
+  translate: -50% -50%;       /* centraliza; o JS mexe só no transform, então um não atrapalha o outro */
+  font-family: var(--fonte-classica);
+  font-weight: 800;
+  font-size: clamp(6rem, 26vw, 22rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 212, 130, 0.18);  /* só o contorno das letras */
+  white-space: nowrap;
+}
+
+.hero__conteudo { position: relative; max-width: 760px; }
+.hero__titulo { font-size: clamp(2.8rem, 9vw, 6rem); margin-bottom: 1.2rem; }
+.hero__texto { color: var(--azul-claro); font-size: clamp(1rem, 2.2vw, 1.2rem); max-width: 540px; margin: 0 auto 2.2rem; }
+.hero__botoes { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+
+/* Indicador "role para baixo": um ratinho com uma bolinha descendo */
+.rolar-dica {
+  position: absolute; bottom: 2rem; left: 50%; translate: -50% 0;
+  width: 26px; height: 42px;
+  border: 1px solid var(--azul-claro);
+  border-radius: 20px;
+}
+.rolar-dica span {
+  position: absolute; top: 8px; left: 50%;
+  width: 4px; height: 8px; margin-left: -2px;
+  background: var(--dourado);
+  border-radius: 2px;
+  animation: rolar 1.8s infinite;
+}
+@keyframes rolar {
+  0%   { opacity: 0; transform: translateY(0); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+
+/* ---------- 6. SEÇÕES ---------- */
+.secao { padding-block: var(--espaco-secao); }
+.secao__topo { text-align: center; margin-bottom: 3.5rem; }
+
+/* Quem somos: grid de 2 colunas (imagem | texto) */
+.quem-somos__grade { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.quem-somos__texto p { color: var(--azul-claro); margin-bottom: 1rem; }
+
+.quem-somos__imagem {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 200px 200px 12px 12px;   /* formato de arco no topo */
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 212, 130, 0.35), transparent 45%),
+    repeating-linear-gradient(90deg, var(--azul-royal) 0 3px, var(--azul-noite) 3px 18px);
+  border: var(--borda);
+}
+/* A imagem preenche o arco sem distorcer (object-fit: cover corta o que sobra) */
+.quem-somos__imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;   /* usa o mesmo formato de arco da caixa */
+  display: block;
+}
+.quem-somos__selo {
+  position: absolute; right: -1rem; bottom: 2rem;
+  display: grid; place-items: center;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: var(--dourado);
+  color: var(--fundo);
+  font: 800 2rem/1 var(--fonte-titulo);
+  text-align: center;
+  animation: girar-leve 6s ease-in-out infinite;
+}
+.quem-somos__selo small { display: block; font: 600 0.7rem var(--fonte-texto); letter-spacing: 0.15em; text-transform: uppercase; }
+@keyframes girar-leve { 50% { transform: rotate(-8deg) scale(1.05); } }
+
+.numeros { display: flex; flex-wrap: wrap; gap: 2.5rem; margin-top: 2rem; padding-top: 2rem; border-top: var(--borda); }
+.numeros strong { display: block; font: 800 2.4rem/1 var(--fonte-titulo); color: var(--dourado); }
+.numeros span { font-size: 0.85rem; color: var(--azul-claro); }
+
+/* Serviços: grid que se ajusta sozinho.
+   auto-fit + minmax(260px, 1fr) = "cabe quantos cartões de 260px couberem na linha". */
+/* Fundo da seção Serviços: várias camadas uma em cima da outra.
+   radial-gradient = mancha de luz redonda; linear-gradient = degradê em linha reta. */
+.servicos {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;               /* os enfeites (::before/::after) ficam presos dentro da seção */
+  background:
+    radial-gradient(ellipse 60% 45% at 12% 50%, rgba(0, 62, 143, 0.6), transparent 70%),   /* luz azul royal atrás do modelo */
+    radial-gradient(ellipse 45% 40% at 95% 90%, rgba(217, 130, 59, 0.42), transparent 70%), /* luz cobre no canto */
+    radial-gradient(ellipse 40% 30% at 20% 95%, rgba(217, 130, 59, 0.22), transparent 70%), /* luz cobre embaixo do modelo */
+    radial-gradient(ellipse 35% 30% at 85% 18%, rgba(255, 212, 130, 0.10), transparent 70%), /* brilho dourado em cima */
+    /* de cima para baixo: começa no escuro de "Quem somos" e termina no azul royal da faixa */
+    linear-gradient(180deg, var(--fundo) 0%, var(--azul-noite) 28%, #12233d 62%, #0a3170 100%);
+  padding-bottom: calc(var(--espaco-secao) + 5rem);   /* espaço extra: a faixa azul sobe por cima daqui */
+}
+
+/* Listras diagonais de poste de barbeiro, bem fracas, que somem nas bordas (mask) */
+.servicos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(-45deg,
+    rgba(217, 130, 59, 0.18) 0 18px,
+    transparent 18px 40px,
+    rgba(173, 208, 255, 0.10) 40px 58px,
+    transparent 58px 80px);
+  /* a máscara deixa as listras só no canto de cima à direita, sumindo até o topo (que fica escuro como Quem somos) */
+  -webkit-mask-image: radial-gradient(ellipse 45% 30% at 100% 35%, #000, transparent 75%);
+          mask-image: radial-gradient(ellipse 45% 30% at 100% 35%, #000, transparent 75%);
+}
+
+/* Tesoura gigante só com contorno, decorando o canto de baixo */
+.servicos::after {
+  content: "✂";
+  position: absolute;
+  z-index: -1;
+  right: -2rem;
+  bottom: -5rem;
+  font-size: clamp(14rem, 30vw, 26rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(217, 130, 59, 0.3);
+  transform: rotate(-25deg);
+  pointer-events: none;
+}
+
+/* Linha decorativa embaixo do título: traço cobre + bolinha dourada no meio */
+.servicos .secao__topo h2::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 10px;
+  margin: 1.2rem auto 0;
+  background:
+    radial-gradient(circle, var(--dourado) 4px, transparent 5px) center / 10px 10px no-repeat,
+    linear-gradient(var(--cobre), var(--cobre)) center / 100% 1px no-repeat;
+}
+
+/* Cartões meio transparentes com efeito vidro, para o fundo aparecer por trás */
+.servicos .cartao {
+  background: rgba(27, 49, 80, 0.62);
+  backdrop-filter: blur(8px);
+}
+.servicos .cartao:hover { border-color: var(--cobre); }
+.servicos .cartao--destaque { background: linear-gradient(160deg, rgba(79, 59, 21, 0.92), rgba(27, 49, 80, 0.62) 70%); }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+
+.cartao {
+  position: relative;
+  padding: 2.2rem 2rem;
+  background: var(--azul-cartao);
+  border: var(--borda);
+  border-radius: 14px;
+  transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+.cartao:hover { transform: translateY(-8px); border-color: var(--dourado); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+.cartao p { color: var(--azul-claro); margin-top: 0.5rem; }
+/* Ícones SVG (Lucide): a cor vem de "currentColor", ou seja, da cor do texto em volta */
+.icone { width: 1.4rem; height: 1.4rem; flex-shrink: 0; }
+.cartao__icone { display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 1.2rem; border-radius: 50%; border: var(--borda); color: var(--dourado); font-size: 1.4rem; }
+.cartao .cartao__preco { margin-top: 1.4rem; font: 800 1.6rem var(--fonte-titulo); color: var(--dourado); }
+.cartao--destaque { border-color: var(--dourado); background: linear-gradient(160deg, var(--marrom), var(--azul-cartao) 70%); }
+.cartao__etiqueta { position: absolute; top: 1.2rem; right: 1.2rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--dourado); color: var(--fundo); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* Provador 3D + cartões lado a lado.
+   minmax(0, ...) impede que o canvas "estique" a coluna. */
+.servicos__grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem; align-items: start; }
+.servicos__grade .cartoes { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.provador {
+  position: sticky;                                   /* acompanha a rolagem enquanto os cartões passam */
+  top: calc(var(--altura-header) + 1rem);
+  display: flex;
+  flex-direction: column;
+  border: var(--borda);
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(0, 62, 143, 0.6), transparent 65%),
+    var(--fundo);
+}
+.provador canvas { display: block; width: 100%; height: clamp(320px, 52vh, 520px); cursor: grab; touch-action: pan-y; }
+.provador canvas:active { cursor: grabbing; }
+.provador__dica { position: absolute; top: 1rem; left: 1.2rem; font-size: 0.75rem; color: var(--azul-claro); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+.provador__info { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.4rem; border-top: var(--borda); background: var(--azul-noite); }
+.provador__nome { font: 600 1.25rem var(--fonte-titulo); }
+.provador__preco { color: var(--dourado); font-weight: 600; }
+.provador__carregando { display: none; position: absolute; top: 45%; left: 0; right: 0; text-align: center; color: var(--azul-claro); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.8rem; animation: piscar 1.2s ease-in-out infinite; }
+.provador--carregando .provador__carregando { display: block; }
+@keyframes piscar { 50% { opacity: 0.35; } }
+.provador__aviso { display: none; padding: 2rem; text-align: center; color: var(--azul-claro); }
+.provador--sem-3d canvas, .provador--sem-3d .provador__dica { display: none; }
+.provador--sem-3d .provador__aviso { display: block; }
+/* Select de serviço (escondido no PC, aparece no celular) */
+.provador__escolha { display: none; gap: 0.4rem; padding: 1rem 1.4rem 0.6rem; border-top: var(--borda); background: var(--azul-noite); font-size: 0.8rem; color: var(--azul-claro); text-transform: uppercase; letter-spacing: 0.12em; }
+.provador__escolha select {
+  padding: 0.8rem 1rem;
+  background: var(--fundo);
+  color: var(--texto);
+  border: 1px solid var(--dourado);
+  border-radius: 10px;
+  font: 600 1rem var(--fonte-texto);
+  text-transform: none;
+  letter-spacing: 0;
+  color-scheme: dark;
+}
+.provador__descricao { text-transform: none; letter-spacing: 0; font-size: 0.85rem; min-height: 1.3em; }
+.btn--pequeno { padding: 0.6rem 1.2rem; font-size: 0.8rem; }
+
+/* Cartão clicável e cartão escolhido */
+.cartao[data-servico] { cursor: pointer; }
+.cartao.selecionado { border-color: var(--dourado); box-shadow: 0 0 0 1px var(--dourado), 0 18px 40px rgba(0, 0, 0, 0.35); }
+.cartao.selecionado .cartao__icone { background: var(--dourado); color: var(--fundo); border-color: var(--dourado); }
+
+/* Faixa com texto gigante que anda para o lado com a rolagem (paralaxe horizontal) */
+/* Faixa azul: maior, com o topo inclinado, e "subindo" por cima do fim da seção Serviços.
+   margin-top negativo = puxa a faixa para cima; clip-path = recorta o formato inclinado. */
+.faixa {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  margin-top: -7rem;
+  padding: clamp(5rem, 9vw, 8rem) 0 clamp(3rem, 5vw, 4.5rem);
+  background:
+    radial-gradient(ellipse 50% 80% at 80% 100%, rgba(217, 130, 59, 0.25), transparent 70%),
+    linear-gradient(170deg, #0a4fb0 0%, var(--azul-royal) 45%, #06306d 100%);
+  clip-path: polygon(0 32%, 100% 0, 100% 100%, 0 100%);
+  border-bottom: 1px solid var(--bronze);
+}
+.faixa__texto {
+  font: 800 clamp(4rem, 13vw, 10rem)/1 var(--fonte-classica);
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--dourado);
+  will-change: transform;
+}
+
+/* Clientes: no PC, 3 colunas; no celular vira carrossel (parte 8) */
+.depoimentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.depoimento { padding: 2rem; border: var(--borda); border-radius: 14px; background: var(--azul-noite); }
+/* Quadrado branco que simula a foto do corte enviada pelo cliente */
+.depoimento__foto {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  aspect-ratio: 1;
+  margin-bottom: 1.2rem;
+  border-radius: 10px;
+  background: #F4F8FF;
+  color: #6b7a90;
+  text-align: center;
+  font: 600 0.85rem var(--fonte-texto);
+}
+.depoimento__foto .icone { width: 2rem; height: 2rem; color: #9aa6b8; }
+.estrelas { color: var(--dourado); letter-spacing: 0.2em; margin-bottom: 1rem; }
+.depoimento blockquote { font: italic 600 1.15rem/1.5 var(--fonte-classica); margin-bottom: 1.5rem; }
+.depoimento figcaption { display: flex; align-items: center; gap: 0.8rem; color: var(--azul-claro); font-size: 0.9rem; }
+.avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--bronze); color: var(--texto); font-weight: 600; }
+
+/* Localização */
+.localizacao { background: var(--azul-noite); }
+.localizacao__grade { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+address { font-style: normal; color: var(--azul-claro); margin-bottom: 2rem; }
+.horarios li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.8rem; border-bottom: var(--borda); }
+.horarios li span:last-child { color: var(--dourado); }
+.mapa { border-radius: 14px; overflow: hidden; border: var(--borda); aspect-ratio: 4 / 3; }
+.mapa iframe {
+  width: 100%; height: 100%; border: 0;
+  filter: grayscale(1) invert(0.92) contrast(0.9);  /* deixa o mapa escuro, combinando com o site */
+}
+
+/* Contato */
+.contato__grade { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.contato__grade > div > p { color: var(--azul-claro); margin-bottom: 1.5rem; }
+.contato__lista li { display: flex; align-items: center; gap: 0.7rem; padding-block: 0.5rem; }
+.contato__lista .icone { color: var(--dourado); width: 1.2rem; height: 1.2rem; }
+
+.formulario { display: grid; gap: 1.2rem; padding: 2rem; background: var(--azul-noite); border: var(--borda); border-radius: 14px; }
+.formulario label { display: grid; gap: 0.4rem; font-size: 0.85rem; color: var(--azul-claro); }
+.formulario input,
+.formulario select {
+  padding: 0.85rem 1rem;
+  background: var(--fundo);
+  color: var(--texto);
+  border: var(--borda);
+  border-radius: 8px;
+  font: 400 1rem var(--fonte-texto);    /* 1rem evita o zoom automático do iPhone no campo */
+  color-scheme: dark;                   /* calendário e setinhas no tema escuro */
+}
+.formulario input:focus,
+.formulario select:focus { outline: none; border-color: var(--dourado); }
+.formulario .erro { border-color: #d9534f; }
+.formulario__aviso { min-height: 1.4em; font-size: 0.85rem; color: var(--dourado-claro); }
+
+/* Rodapé em 3 colunas (no celular vira 1 coluna sozinho, por causa do auto-fit) */
+.rodape { padding: 4rem 0 0; border-top: var(--borda); background: var(--azul-noite); color: var(--azul-claro); font-size: 0.92rem; }
+.rodape__grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; padding-bottom: 3rem; }
+.rodape .logo { display: inline-block; margin-bottom: 0.8rem; color: var(--texto); font-size: 2rem; }
+.rodape h4 { font: 700 1.1rem var(--fonte-titulo); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dourado); margin-bottom: 0.9rem; }
+.rodape li { padding-block: 0.25rem; }
+.rodape__links a { display: inline-flex; align-items: center; gap: 0.6rem; transition: color 0.25s; }
+.rodape__links a:hover { color: var(--dourado); }
+.rodape__links .icone { width: 1.1rem; height: 1.1rem; color: var(--cobre); }
+.rodape__base { padding: 1.4rem 5%; text-align: center; border-top: var(--borda); font-size: 0.8rem; }
+
+/* Galeria "Nosso espaço": 4 colunas no PC, 2 no celular */
+.galeria { margin-top: clamp(4rem, 8vw, 6rem); }
+.galeria__titulo { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1.5rem; }
+.galeria__grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.galeria__item { position: relative; overflow: hidden; border-radius: 14px; border: var(--borda); aspect-ratio: 1; }
+.galeria__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.galeria__item:hover img { transform: scale(1.08); }   /* zoom suave ao passar o mouse */
+.galeria__item figcaption {
+  position: absolute; inset: auto 0 0 0;
+  padding: 2rem 1rem 0.8rem;
+  background: linear-gradient(transparent, rgba(12, 23, 38, 0.9));
+  font: 700 1.1rem var(--fonte-titulo); letter-spacing: 0.08em; text-transform: uppercase;
+}
+@media (max-width: 760px) { .galeria__grade { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- Equipe (cartões dos barbeiros) ---------- */
+.equipe { margin-top: clamp(4rem, 8vw, 6rem); }
+.equipe__grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.barbeiro {
+  padding: 2rem 1.5rem; text-align: center;
+  background: var(--azul-cartao); border: var(--borda); border-radius: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.barbeiro:hover { transform: translateY(-6px); border-color: var(--dourado); }
+/* Monograma: círculo com degradê da paleta + borda dourada; as iniciais ficam no meio */
+.barbeiro__avatar {
+  display: grid; place-items: center;
+  width: 96px; height: 96px; margin: 0 auto 1.2rem; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, var(--azul-royal), var(--azul-noite));
+  border: 2px solid var(--dourado);
+  box-shadow: 0 0 0 6px rgba(255, 212, 130, 0.12);
+  font: 800 2.2rem var(--fonte-titulo); color: var(--dourado); letter-spacing: 0.04em;
+}
+.barbeiro__nome { font: 700 1.6rem var(--fonte-titulo); }
+.barbeiro__cargo { color: var(--azul-claro); font-size: 0.95rem; margin: 0.3rem 0 1rem; }
+/* "Etiquetas" com as especialidades, uma ao lado da outra */
+.barbeiro__tags { display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; list-style: none; padding: 0; }
+.barbeiro__tags li {
+  padding: 0.25rem 0.8rem; border-radius: 999px;
+  border: 1px solid rgba(217, 130, 59, 0.6); color: var(--cobre);
+  font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+}
+/* Celular: 1 coluna e cartão "deitado" (avatar à esquerda, texto à direita) para ocupar menos altura */
+@media (max-width: 760px) {
+  .equipe__grade { grid-template-columns: 1fr; }
+  .barbeiro { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: center; text-align: left; padding: 1.2rem; }
+  .barbeiro__avatar { grid-row: span 3; width: 72px; height: 72px; margin: 0; font-size: 1.7rem; }
+  .barbeiro__cargo { margin: 0.1rem 0 0.5rem; }
+  .barbeiro__tags { justify-content: flex-start; }
+}
+.formulario label small { color: var(--dourado); }
+
+/* ---------- 7. ANIMAÇÃO DE ENTRADA ----------
+   Todo elemento com .revelar começa invisível e um pouco mais baixo.
+   O JS adiciona .visivel quando ele entra na tela, e a transição faz o resto. */
+.js .revelar {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--atraso, 0s);   /* o JS dá um atraso diferente para cada irmão = efeito cascata */
+}
+.js .revelar.visivel { opacity: 1; transform: none; }
+/* No cartão, o hover também usa transform: depois de visível, ele volta a funcionar normalmente */
+.js .cartao.revelar.visivel:hover { transform: translateY(-8px); }
+
+/* Quem pediu "reduzir movimento" no sistema não vê animações */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .revelar { opacity: 1; transform: none; }
+}
+
+/* ---------- 8. RESPONSIVO ----------
+   Media query = "se a tela tiver até X pixels de largura, aplique estas regras". */
+
+/* TABLET (até 900px) */
+@media (max-width: 900px) {
+  .quem-somos__grade,
+  .localizacao__grade,
+  .contato__grade { grid-template-columns: 1fr; }    /* tudo em 1 coluna */
+  .quem-somos__imagem { max-width: 380px; margin-inline: auto; width: 100%; }
+
+  /* Provador em cima, cartões embaixo */
+  .servicos__grade { grid-template-columns: 1fr; }
+  .provador { position: relative; top: auto; }
+  .provador canvas { height: 340px; }
+
+  /* Depoimentos viram carrossel: rolagem lateral que "encaixa" em cada cartão */
+  .depoimentos {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 340px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 1rem;
+  }
+  .depoimento { scroll-snap-align: center; }
+}
+
+/* CELULAR (até 760px): navbar vira menu hambúrguer */
+@media (max-width: 760px) {
+  :root { --altura-header: 72px; }
+
+  .header { flex-direction: row; justify-content: space-between; padding-block: 1rem; }
+  /* backdrop-filter "prende" filhos com position: fixed dentro do header,
+     e o menu de tela cheia ficaria cortado. Por isso, no celular, usamos só cor. */
+  .header.rolou { backdrop-filter: none; background: rgba(12, 23, 38, 0.97); }
+
+  .menu-btn {
+    display: grid;
+    gap: 6px;
+    z-index: 2;                      /* fica por cima do menu aberto */
+    padding: 10px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .menu-btn span { display: block; width: 26px; height: 2px; background: var(--texto); transition: transform 0.3s, opacity 0.3s; }
+
+  /* Quando aberto, os 3 tracinhos viram um X */
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  /* O menu vira uma barra lateral que desliza da direita */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100dvh;                        /* dvh = altura real da tela do celular */
+    width: min(78vw, 300px);
+    padding: 6rem 2rem 2rem;
+    /* Vidro: fundo bem transparente + leve desfoque do que está atrás (backdrop-filter) */
+    background: rgba(12, 23, 38, 0.22);
+    -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+    border-left: 1px solid rgba(255, 212, 130, 0.3);
+    transform: translateX(100%);           /* começa escondida, para fora da tela */
+    transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1), box-shadow 0.45s;
+  }
+  /* Aberta: volta para a tela e escurece o resto da página com uma sombra gigante */
+  .nav.aberto { transform: none; box-shadow: 0 0 0 100vmax rgba(5, 10, 18, 0.35); }
+
+  .nav__lista { flex-direction: column; align-items: stretch; gap: 0.4rem; }
+  .nav__lista a { display: block; padding-block: 0.7rem; font: 600 1.7rem var(--fonte-titulo); text-transform: none; letter-spacing: 0.02em; color: var(--azul-claro); }
+  /* Todos os itens têm um sublinhado fraquinho, de ponta a ponta... */
+  .nav__lista a::after,
+  .nav__lista a:hover::after { transform: scaleX(1); background: rgba(173, 208, 255, 0.25); height: 1px; transition: background 0.3s, height 0.3s; }
+  /* ...e o item da seção onde a pessoa está ganha o destaque BRANCO, mais grosso */
+  .nav__lista a.ativo { color: var(--texto); }
+  .nav__lista a.ativo::after { background: var(--texto); height: 2px; box-shadow: 0 0 10px rgba(244, 248, 255, 0.5); }
+
+  /* Serviços: some a lista de cartões e aparece o select dentro do provador */
+  .servicos__grade .cartoes { display: none; }
+  .provador__escolha { display: grid; }
+  .provador canvas { height: 300px; }
+  /* nome e preço já aparecem no select: no celular fica só o botão, ocupando a largura toda */
+  .provador__info > div { display: none; }
+  .provador__info .btn { flex: 1; text-align: center; }
+
+  .depoimentos { grid-auto-columns: 85%; }
+  .formulario { padding: 1.5rem; }
+  .quem-somos__selo { right: 0.5rem; width: 90px; height: 90px; font-size: 1.6rem; }
+}
