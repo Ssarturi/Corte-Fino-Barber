@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<!--
+  =============================================================
+  LANDING PAGE · BARBEARIA CORTE FINO (nome fictício, portfólio)
+  -------------------------------------------------------------
+  index.html  = o ESQUELETO: o que existe na página
+  css/style.css = a APARÊNCIA: cores, tamanhos, posições
+  js/main.js    = o MOVIMENTO: menu do celular, animações, paralaxe
+  =============================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sem esta linha, o celular mostraria o site "encolhido" como se fosse um PC -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corte Fino · Barbearia</title>
+  <meta name="description" content="Barbearia Corte Fino: corte, barba e cuidado masculino. Agende pelo WhatsApp.">
+
+  <!-- Fontes do Google: Big Shoulders Display (títulos) e Figtree (textos).
+       Playfair Display fica só na faixa azul, no "BARBER" do topo e nos comentários dos clientes. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Figtree:wght@300;400;600&family=Playfair+Display:ital,wght@0,800;1,600&display=swap" rel="stylesheet">
+
+  <!-- Ícone da aba do navegador -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <!-- Prévia quando o link é compartilhado (WhatsApp, LinkedIn...).
+       Depois de publicar, troque "img/og.jpg" pelo endereço completo do site + /img/og.jpg -->
+  <meta property="og:title" content="Corte Fino · Barbearia">
+  <meta property="og:description" content="Corte, barba e cuidado masculino. Experimente os serviços no provador 3D.">
+  <meta property="og:image" content="img/og.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0c1726">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- =================== CABEÇALHO / NAVBAR =================== -->
+  <!-- No PC: logo em cima e as abas centralizadas embaixo dele.
+       No celular: logo à esquerda e um botão "hambúrguer" que abre o menu. -->
+  <header class="header">
+    <a href="#inicio" class="logo">Corte <em>Fino</em></a>
+
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" id="menu">
+      <ul class="nav__lista">
+        <!-- Cada href="#algo" pula para a <section id="algo"> de mesmo nome -->
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#servicos">Nossos serviços</a></li>
+        <li><a href="#clientes">Clientes</a></li>
+        <li><a href="#localizacao">Localização</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- =================== HERO (primeira tela) COM PARALAXE =================== -->
+    <!-- data-velocidade: quanto cada camada se move ao rolar a página.
+         Camadas em velocidades diferentes = ilusão de profundidade (paralaxe). -->
+    <section class="hero" id="inicio">
+      <div class="hero__camada hero__fundo" data-velocidade="0.35"></div>
+      <div class="hero__camada hero__letreiro" data-velocidade="0.6" aria-hidden="true">BARBER</div>
+
+      <div class="hero__conteudo">
+        <p class="sobretitulo revelar">Desde 2010 · Corte & Barba</p>
+        <h1 class="hero__titulo revelar">Estilo que se <em>respeita</em></h1>
+        <p class="hero__texto revelar">Corte na tesoura ou na máquina, barba com toalha quente e um atendimento sem pressa.</p>
+        <div class="hero__botoes revelar">
+          <a href="#contato" class="btn">Agendar horário</a>
+          <a href="#servicos" class="btn btn--vazado">Ver serviços</a>
+        </div>
+      </div>
+
+      <a href="#quem-somos" class="rolar-dica" aria-label="Rolar para Quem somos"><span></span></a>
+    </section>
+
+    <!-- =================== QUEM SOMOS =================== -->
+    <section class="secao quem-somos" id="quem-somos">
+      <div class="container quem-somos__grade">
+        <!-- Imagem da casinha em blocos (gerada no Blender: modelos/casa-blender.py) -->
+        <div class="quem-somos__imagem revelar">
+          <img src="img/casa-barbearia.jpg" alt="Casinha da barbearia feita em blocos, com poste de barbeiro na porta" loading="lazy" width="800" height="1000">
+          <span class="quem-somos__selo">+15<small>anos</small></span>
+        </div>
+
+        <div class="quem-somos__texto">
+          <p class="sobretitulo revelar">Quem somos</p>
+          <h2 class="revelar">Mais que um corte, <em>um ritual</em></h2>
+          <p class="revelar">A Corte Fino nasceu de uma ideia simples: barbearia boa é aquela onde você chega, senta e confia. Nossos barbeiros unem técnica clássica com tendências atuais para entregar um visual do seu jeito.</p>
+          <p class="revelar">Aqui o café é passado na hora, a música é boa e o tempo de atendimento é o tempo que o seu corte precisa.</p>
+
+          <!-- Números que "contam" de 0 até o valor quando aparecem na tela (ver main.js) -->
+          <ul class="numeros revelar">
+            <li><strong data-contar="15">0</strong><span>anos de casa</span></li>
+            <li><strong data-contar="4">0</strong><span>barbeiros</span></li>
+            <li><strong data-contar="12000">0</strong><span>cortes feitos</span></li>
+          </ul>
+        </div>
+      </div>
+      <!-- Galeria "Nosso espaço": imagens geradas no Blender (scripts em modelos/galeria/) -->
+      <div class="container galeria">
+        <h3 class="galeria__titulo revelar">Nosso espaço</h3>
+        <div class="galeria__grade">
+          <figure class="galeria__item revelar">
+            <img src="img/galeria/galeria-cadeira.jpg" alt="Cadeira de barbeiro vermelha em frente ao espelho" loading="lazy" width="800" height="800">
+            <figcaption>A cadeira</figcaption>
+          </figure>
+          <figure class="galeria__item revelar">
+            <img src="img/galeria/galeria-ferramentas.jpg" alt="Tesoura, navalha, pente e pincel sobre a bancada de madeira" loading="lazy" width="800" height="800">
+            <figcaption>Ferramentas</figcaption>
+          </figure>
+          <figure class="galeria__item revelar">
+            <img src="img/galeria/galeria-espera.jpg" alt="Sala de espera com sofá, mesinha com café e planta" loading="lazy" width="800" height="800">
+            <figcaption>Sala de espera</figcaption>
+          </figure>
+          <figure class="galeria__item revelar">
+            <img src="img/galeria/galeria-fachada.jpg" alt="Fachada da barbearia à noite com poste de barbeiro" loading="lazy" width="800" height="800">
+            <figcaption>Fachada</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Equipe: os barbeiros são fictícios (projeto de portfólio).
+           Em vez de foto, cada um tem um "monograma" com as iniciais, feito só com CSS. -->
+      <div class="container equipe">
+        <h3 class="galeria__titulo revelar">Nossa equipe</h3>
+        <div class="equipe__grade">
+          <article class="barbeiro revelar">
+            <span class="barbeiro__avatar" aria-hidden="true">RS</span>
+            <h4 class="barbeiro__nome">Rafael Souza</h4>
+            <p class="barbeiro__cargo">Fundador · 15 anos de tesoura</p>
+            <ul class="barbeiro__tags"><li>Degradê</li><li>Navalhado</li></ul>
+          </article>
+          <article class="barbeiro revelar">
+            <span class="barbeiro__avatar" aria-hidden="true">ML</span>
+            <h4 class="barbeiro__nome">Marcos Lima</h4>
+            <p class="barbeiro__cargo">Especialista em barba</p>
+            <ul class="barbeiro__tags"><li>Barba</li><li>Pigmentação</li></ul>
+          </article>
+          <article class="barbeiro revelar">
+            <span class="barbeiro__avatar" aria-hidden="true">BA</span>
+            <h4 class="barbeiro__nome">Bruno Alves</h4>
+            <p class="barbeiro__cargo">Cortes clássicos e infantis</p>
+            <ul class="barbeiro__tags"><li>Social</li><li>Infantil</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== NOSSOS SERVIÇOS =================== -->
+    <section class="secao servicos" id="servicos">
+      <div class="container">
+        <header class="secao__topo">
+          <p class="sobretitulo revelar">Nossos serviços</p>
+          <h2 class="revelar">Escolha o seu <em>estilo</em></h2>
+        </header>
+
+        <div class="servicos__grade">
+          <!-- PROVADOR 3D: o modelo muda conforme o serviço clicado (ver js/modelo3d.js) -->
+          <div class="provador revelar">
+            <canvas id="modelo3d" aria-label="Modelo 3D de um rosto mostrando o serviço escolhido"></canvas>
+            <p class="provador__dica" aria-hidden="true">↔ Arraste para girar</p>
+            <!-- Só no celular: em vez dos cartões, um select colado no modelo (as opções são criadas pelo main.js) -->
+            <label class="provador__escolha">
+              <span>Escolha o serviço</span>
+              <select id="select-servico"></select>
+              <small class="provador__descricao"></small>
+            </label>
+            <div class="provador__info">
+              <div>
+                <p class="provador__nome">Escolha um serviço</p>
+                <p class="provador__preco"></p>
+              </div>
+              <a href="#contato" class="btn btn--pequeno">Agendar</a>
+            </div>
+            <p class="provador__carregando" aria-hidden="true">Carregando 3D…</p>
+            <p class="provador__aviso">O modelo 3D não pôde ser carregado neste navegador.</p>
+          </div>
+
+          <!-- Cada cartão é clicável (role="button"). O data-servico diz ao JS qual serviço é. -->
+          <div class="cartoes">
+            <article class="cartao revelar" data-servico="corte" role="button" tabindex="0" aria-pressed="false">
+              <span class="cartao__icone"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><circle cx="6" cy="6" r="3" /><path d="M8.12 8.12 12 12" /><path d="M20 4 8.12 15.88" /><circle cx="6" cy="18" r="3" /><path d="M14.8 14.8 20 20" /></svg></span>
+              <h3>Corte</h3>
+              <p>Tesoura ou máquina, com lavagem e finalização.</p>
+              <p class="cartao__preco">R$ 45</p>
+            </article>
+            <article class="cartao revelar" data-servico="barba" role="button" tabindex="0" aria-pressed="false">
+              <span class="cartao__icone"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13 13 4l5 5-6 6H7z"/><circle cx="8.5" cy="13.5" r="1"/><path d="m8 16-4 5"/></svg></span>
+              <h3>Barba</h3>
+              <p>Navalha, toalha quente e hidratação.</p>
+              <p class="cartao__preco">R$ 35</p>
+            </article>
+            <article class="cartao cartao--destaque revelar" data-servico="combo" role="button" tabindex="0" aria-pressed="false">
+              <span class="cartao__etiqueta">Mais pedido</span>
+              <span class="cartao__icone"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></svg></span>
+              <h3>Corte + Barba</h3>
+              <p>O combo completo, com um preço especial.</p>
+              <p class="cartao__preco">R$ 70</p>
+            </article>
+            <article class="cartao revelar" data-servico="sobrancelha" role="button" tabindex="0" aria-pressed="false">
+              <span class="cartao__icone"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></svg></span>
+              <h3>Sobrancelha</h3>
+              <p>Acabamento na navalha ou na pinça.</p>
+              <p class="cartao__preco">R$ 15</p>
+            </article>
+            <article class="cartao revelar" data-servico="pigmentacao" role="button" tabindex="0" aria-pressed="false">
+              <span class="cartao__icone"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></svg></span>
+              <h3>Pigmentação</h3>
+              <p>Disfarça falhas na barba ou no cabelo.</p>
+              <p class="cartao__preco">R$ 40</p>
+            </article>
+            <article class="cartao revelar" data-servico="infantil" role="button" tabindex="0" aria-pressed="false">
+              <span class="cartao__icone"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /><path d="M15 12h.01" /><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /><path d="M9 12h.01" /></svg></span>
+              <h3>Corte infantil</h3>
+              <p>Até 12 anos, com toda a paciência do mundo.</p>
+              <p class="cartao__preco">R$ 35</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== FAIXA COM PARALAXE =================== -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__texto" data-velocidade="-0.25">CORTE · BARBA · ESTILO · CORTE · BARBA · ESTILO ·</div>
+    </div>
+
+    <!-- =================== CLIENTES (depoimentos) =================== -->
+    <section class="secao clientes" id="clientes">
+      <div class="container">
+        <header class="secao__topo">
+          <p class="sobretitulo revelar">Clientes</p>
+          <h2 class="revelar">Quem senta na cadeira, <em>volta</em></h2>
+        </header>
+
+        <!-- Carrossel: no celular você arrasta para o lado; no PC aparecem lado a lado -->
+        <div class="depoimentos">
+          <figure class="depoimento revelar">
+            <p class="estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
+            <!-- Espaço reservado: aqui entraria a foto do corte enviada pelo cliente -->
+            <div class="depoimento__foto" role="img" aria-label="Espaço para a foto do corte do cliente">
+              <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></svg>
+              <span>A foto do corte vai aqui</span>
+            </div>
+            <blockquote>"Melhor degradê que já fiz. Saí de lá parecendo outra pessoa."</blockquote>
+            <figcaption><span class="avatar">R</span> Rafael M.</figcaption>
+          </figure>
+          <figure class="depoimento revelar">
+            <p class="estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
+            <!-- Espaço reservado: aqui entraria a foto do corte enviada pelo cliente -->
+            <div class="depoimento__foto" role="img" aria-label="Espaço para a foto do corte do cliente">
+              <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></svg>
+              <span>A foto do corte vai aqui</span>
+            </div>
+            <blockquote>"Ambiente top, café bom e a barba com toalha quente é sensacional."</blockquote>
+            <figcaption><span class="avatar">L</span> Lucas P.</figcaption>
+          </figure>
+          <figure class="depoimento revelar">
+            <p class="estrelas" aria-label="5 de 5 estrelas">★★★★★</p>
+            <!-- Espaço reservado: aqui entraria a foto do corte enviada pelo cliente -->
+            <div class="depoimento__foto" role="img" aria-label="Espaço para a foto do corte do cliente">
+              <svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></svg>
+              <span>A foto do corte vai aqui</span>
+            </div>
+            <blockquote>"Levo meu filho desde os 4 anos. Atendimento muito cuidadoso."</blockquote>
+            <figcaption><span class="avatar">A</span> André S.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== LOCALIZAÇÃO =================== -->
+    <section class="secao localizacao" id="localizacao">
+      <div class="container localizacao__grade">
+        <div>
+          <p class="sobretitulo revelar">Localização</p>
+          <h2 class="revelar">Venha nos <em>visitar</em></h2>
+          <address class="revelar">
+            Rua dos Andradas, 1000 · Centro<br>
+            Porto Alegre · RS
+          </address>
+          <ul class="horarios revelar">
+            <li><span>Terça a sexta</span><span>9h às 20h</span></li>
+            <li><span>Sábado</span><span>8h às 18h</span></li>
+            <li><span>Domingo e segunda</span><span>Fechado</span></li>
+          </ul>
+        </div>
+
+        <!-- Mapa do Google embutido. loading="lazy" = só carrega quando chega perto da tela -->
+        <div class="mapa revelar">
+          <iframe
+            title="Mapa da barbearia"
+            src="https://www.google.com/maps?q=Rua+dos+Andradas+1000+Porto+Alegre&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== CONTATO =================== -->
+    <section class="secao contato" id="contato">
+      <div class="container contato__grade">
+        <div>
+          <p class="sobretitulo revelar">Contato</p>
+          <h2 class="revelar">Agende o seu <em>horário</em></h2>
+          <p class="revelar">Preencha o formulário e ele abre o WhatsApp com a mensagem pronta. Ou fale direto com a gente:</p>
+          <ul class="contato__lista revelar">
+            <li><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg> (51) 99999-0000</li>
+            <li><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg> contato@cortefino.com.br</li>
+            <li><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg> @cortefino</li>
+          </ul>
+        </div>
+
+        <!-- O formulário não usa servidor: o JavaScript monta uma mensagem e abre o WhatsApp -->
+        <form class="formulario revelar" id="form-agendar" novalidate>
+          <label>
+            Seu nome
+            <input type="text" name="nome" required placeholder="Ex: João Silva">
+          </label>
+          <label>
+            Serviço
+            <select name="servico" required>
+              <option value="">Escolha...</option>
+              <option>Corte</option>
+              <option>Barba</option>
+              <option>Corte + Barba</option>
+              <option>Sobrancelha</option>
+              <option>Pigmentação</option>
+              <option>Corte infantil</option>
+            </select>
+          </label>
+          <label>
+            Dia preferido <small>(terça a sábado)</small>
+            <input type="date" name="dia" required>
+          </label>
+          <button type="submit" class="btn">Agendar pelo WhatsApp</button>
+          <p class="formulario__aviso" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================== RODAPÉ =================== -->
+  <footer class="rodape">
+    <div class="container rodape__grade">
+      <div>
+        <a href="#inicio" class="logo">Corte <em>Fino</em></a>
+        <p>Barbearia clássica no Centro de Porto Alegre. Corte, barba e um café passado na hora.</p>
+      </div>
+      <div>
+        <h4>Horário</h4>
+        <ul>
+          <li>Terça a sexta · 9h às 20h</li>
+          <li>Sábado · 8h às 18h</li>
+          <li>Domingo e segunda · fechado</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul class="rodape__links">
+          <li><a href="https://wa.me/5551999990000" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg> WhatsApp</a></li>
+          <li><a href="#" aria-label="Instagram (exemplo)"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg> @cortefino</a></li>
+          <li><a href="#localizacao"><svg class="icone" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg> Rua dos Andradas, 1000</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="rodape__base">© <span id="ano"></span> Corte Fino Barbearia · Projeto de portfólio feito por Luiza</p>
+  </footer>
+
+  <!-- O JS vai no fim (ou com "defer") para o HTML já existir quando ele rodar -->
+  <!-- O 3D (Three.js + modelo) NÃO é carregado aqui: o main.js só baixa esses arquivos
+       quando a pessoa chega perto da seção Serviços. Assim o site abre mais rápido. -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

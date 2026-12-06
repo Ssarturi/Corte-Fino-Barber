@@ -1,0 +1,9 @@
+# Arquivos do sistema e do editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Pastas de rascunho (prévias e testes de fonte)
+melhorias/
+fontes-opcoes/
+preview-*
